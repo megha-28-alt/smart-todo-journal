@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Test Backend</h2>
+
+<button onclick="addTask()">Add Task</button>
+<button onclick="completeTask()">Mark Completed</button>
+<button onclick="deleteTask()">Delete Task</button>
+
+<script>
+const API = "http://localhost:5000/tasks";
+
+async function addTask() {
+  const res = await fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title: "Test Task",
+      priority: 2,
+      deadline: "2025-12-31"
+    })
+  });
+  const data = await res.json();
+  alert(JSON.stringify(data));
+}
+
+async function completeTask() {
+  const res = await fetch(`${API}/1`, { method: "PUT" });
+  const data = await res.json();
+  alert(JSON.stringify(data));
+}
+
+async function deleteTask() {
+  const res = await fetch(`${API}/1`, { method: "DELETE" });
+  const data = await res.json();
+  alert(JSON.stringify(data));
+}
+</script>
+
+</body>
+</html>

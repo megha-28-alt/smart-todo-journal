@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart To-Do Journal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📓 My Smart To-Do Journal</h1>
+  </header>
+
+  <section id="add-task">
+    <input type="text" id="title" placeholder="Task Title">
+    <select id="priority">
+      <option value="3">High</option>
+      <option value="2">Medium</option>
+      <option value="1">Low</option>
+    </select>
+    <input type="date" id="deadline">
+    <button id="addBtn">Add Task</button>
+  </section>
+
+  <section id="tasks-section">
+    <h2>📝 My Tasks</h2>
+    <div id="taskList"></div>
+  </section>
+
+  <section id="next-section">
+    <h2>✨ Next Recommended Task</h2>
+    <div id="nextTask" class="next-task"></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
